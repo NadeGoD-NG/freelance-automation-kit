@@ -1,0 +1,14 @@
+.env
+*.mp4
+*.mkv
+*.ts
+*.wav
+*.mp3
+*.log
+__pycache__/
+*.pyc
+.venv/
+work/
+demos/shorts_output/
+outreach/samples/
+.DS_Store

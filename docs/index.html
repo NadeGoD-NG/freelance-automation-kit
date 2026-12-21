@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Automation &amp; Captioned Shorts Pipelines — Portfolio</title>
+  <meta name="description" content="Custom Python analytics automations (YouTube, Instagram, Google Sheets) and automated 9:16 captioned Shorts &amp; Reels pipelines for creators and small businesses." />
+  <style>
+    :root {
+      --bg-top: #0a142a;
+      --bg-bot: #11243e;
+      --card: rgba(13, 24, 44, 0.88);
+      --card-border: rgba(45, 76, 114, 0.78);
+      --cyan: #00d4ff;
+      --gold: #ffd746;
+      --green: #5cf2a5;
+      --white: #ffffff;
+      --body: #dbe7f5;
+      --muted: #98b2d4;
+      --ink: #081222;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 85% 8%, rgba(0, 212, 255, 0.14), transparent 38%),
+                  radial-gradient(circle at 10% 82%, rgba(255, 215, 70, 0.09), transparent 42%),
+                  linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--body);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      border-bottom: 1px solid rgba(45, 76, 114, 0.45);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10, 20, 42, 0.82);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; color: var(--white);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 0.94rem; font-weight: 600; }
+    .nav-links a { color: var(--body); }
+    .nav-links a:hover { color: var(--cyan); text-decoration: none; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 12px;
+      font-weight: 700; font-size: 0.95rem; transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.95; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-cyan { background: var(--cyan); color: var(--ink); }
+    .btn-ghost {
+      background: rgba(22, 46, 78, 0.72); color: var(--white);
+      border: 1px solid rgba(0, 212, 255, 0.55);
+    }
+
+    /* Hero */
+    .hero { padding: 68px 0 46px; }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(0, 212, 255, 0.14); border: 1px solid rgba(0, 212, 255, 0.55);
+      color: var(--cyan); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.8px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem); line-height: 1.12;
+      color: var(--white); font-weight: 800; max-width: 820px; margin-bottom: 18px;
+    }
+    h1 .gold { color: var(--gold); }
+    h1 .cyan { color: var(--cyan); }
+    .hero p { font-size: 1.12rem; color: var(--body); max-width: 680px; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+    .trust-row {
+      display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 8px; }
+    .check {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 6px;
+      background: var(--green); color: var(--ink); font-weight: 900; font-size: 0.78rem;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-title { font-size: 1.85rem; color: var(--white); font-weight: 800; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 680px; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+    .card-img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--card-border); }
+    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tag {
+      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(0, 212, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0, 212, 255, 0.38);
+    }
+    .tag-gold { background: rgba(255, 215, 70, 0.14); color: var(--gold); border-color: rgba(255, 215, 70, 0.42); }
+    .tag-green { background: rgba(92, 242, 165, 0.14); color: var(--green); border-color: rgba(92, 242, 165, 0.42); }
+    .card h3 { color: var(--white); font-size: 1.32rem; margin-bottom: 10px; }
+    .card p { color: var(--body); font-size: 0.96rem; margin-bottom: 16px; }
+    .feat-list { list-style: none; margin-bottom: 20px; display: grid; gap: 8px; font-size: 0.93rem; }
+    .feat-list li { display: flex; gap: 10px; align-items: flex-start; }
+
+    /* Pricing mini table inside card */
+    .tiers {
+      margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      padding-top: 14px; border-top: 1px solid rgba(45, 76, 114, 0.55);
+    }
+    .tier {
+      background: rgba(18, 33, 58, 0.85); border: 1px solid rgba(45, 76, 114, 0.65);
+      border-radius: 12px; padding: 10px; text-align: center;
+    }
+    .tier-name { font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; }
+    .tier-price { font-size: 1.2rem; color: var(--gold); font-weight: 800; margin: 2px 0; }
+    .tier-meta { font-size: 0.76rem; color: var(--body); }
+
+    /* Live output preview box */
+    .demo-box {
+      background: #091224; border: 1px solid rgba(0, 212, 255, 0.48);
+      border-radius: 18px; padding: 24px; overflow-x: auto;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi {
+      background: rgba(16, 30, 54, 0.9); border: 1px solid var(--card-border);
+      border-left: 4px solid var(--cyan); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi.gold { border-left-color: var(--gold); }
+    .kpi.green { border-left-color: var(--green); }
+    .kpi-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 0.6px; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: var(--white); margin: 2px 0; }
+    .kpi-sub { font-size: 0.82rem; color: var(--green); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(45, 76, 114, 0.45); }
+    th { color: var(--cyan); font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; }
+    tr.hi { background: rgba(0, 212, 255, 0.08); }
+    .code-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #060d1b; border: 1px solid var(--card-border);
+      padding: 12px 16px; border-radius: 10px; color: var(--green);
+      font-size: 0.9rem; margin-bottom: 18px; overflow-x: auto;
+    }
+
+    /* Footer CTA */
+    .cta-panel {
+      background: linear-gradient(135deg, rgba(13, 28, 52, 0.95), rgba(16, 42, 66, 0.95));
+      border: 2px solid rgba(0, 212, 255, 0.65); border-radius: 24px;
+      padding: 38px 28px; text-align: center;
+    }
+    .cta-panel h2 { color: var(--white); font-size: 2rem; margin-bottom: 10px; }
+    .cta-panel p { color: var(--body); max-width: 600px; margin: 0 auto 24px; }
+    footer { padding: 34px 0 48px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="brand-dot"></span> Creator Automation &amp; Shorts Studio</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#live-output">Sample Output</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact" class="btn btn-gold">Get a Free Sample</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">PYTHON AUTOMATION &nbsp;|&nbsp; SHORT-FORM PIPELINES</span>
+      <h1>
+        Automate Your <span class="gold">Social Analytics</span> &amp; Turn Long Videos Into <span class="cyan">Captioned Shorts</span>.
+      </h1>
+      <p>
+        I build clean, self-owned Python reporting scripts (YouTube, Instagram, Google Sheets) and automated FFmpeg + Whisper video repurposing pipelines for creators, podcasters, and small teams — delivered fast with zero password sharing.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-gold">View Services &amp; Pricing</a>
+        <a href="#live-output" class="btn btn-ghost">See Live Demo Output</a>
+      </div>
+      <div class="trust-row">
+        <span><span class="check">&#10003;</span> Zero password sharing (.env API keys only)</span>
+        <span><span class="check">&#10003;</span> Clean documented Python code you own</span>
+        <span><span class="check">&#10003;</span> Async text-first workflow &amp; 2-3 day turnaround</span>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="sec-title">Two Focused Services</h2>
+      <p class="sec-sub">Fixed-scope packages built to save creators 5–10 hours every single week.</p>
+
+      <div class="grid-2">
+        <!-- Service 1 -->
+        <article class="card">
+          <img src="assets/gig1_automation_cover.png" alt="Python Social Analytics Automation Cover" class="card-img" />
+          <div class="card-body">
+            <div class="tag-row">
+              <span class="tag">Python 3.9+</span>
+              <span class="tag tag-gold">YouTube &amp; IG APIs</span>
+              <span class="tag tag-green">Google Sheets</span>
+            </div>
+            <h3>YouTube, Instagram &amp; Google Sheets Analytics Automation</h3>
+            <p>
+              Stop manually copying stats into spreadsheets. One Python script fetches your latest YouTube Data API v3 and Meta Instagram Graph API metrics, writes an executive Markdown summary, appends flat CSV history, and pushes straight to Google Sheets on autopilot.
+            </p>
+            <ul class="feat-list">
+              <li><span class="check">&#10003;</span><span>Built-in <code>--demo</code> mode to preview reports before adding keys</span></li>
+              <li><span class="check">&#10003;</span><span>Automated top-video ranking &amp; data-backed content action insights</span></li>
+              <li><span class="check">&#10003;</span><span>Schedules cleanly on macOS LaunchAgent, Linux cron, or cloud</span></li>
+            </ul>
+            <div class="tiers">
+              <div class="tier">
+                <div class="tier-name">STARTER</div>
+                <div class="tier-price">$30</div>
+                <div class="tier-meta">1 API &middot; 2d</div>
+              </div>
+              <div class="tier">
+                <div class="tier-name">STANDARD</div>
+                <div class="tier-price">$85</div>
+                <div class="tier-meta">YT + IG + Sheets &middot; 3d</div>
+              </div>
+              <div class="tier">
+                <div class="tier-name">PRO</div>
+                <div class="tier-price">$180</div>
+                <div class="tier-meta">Full Pipeline &middot; 5d</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="card">
+          <img src="assets/gig2_shorts_cover.png" alt="Podcast & Long Video to Captioned Shorts Cover" class="card-img" />
+          <div class="card-body">
+            <div class="tag-row">
+              <span class="tag tag-gold">1080x1920 9:16</span>
+              <span class="tag">Active Captions</span>
+              <span class="tag tag-green">-14 LUFS Audio</span>
+            </div>
+            <h3>Podcast &amp; Long Video &rarr; Captioned Shorts &amp; Reels</h3>
+            <p>
+              Send a YouTube link or raw MP4 of your podcast, lecture, or interview. I extract the sharpest hook moments, reframe to 9:16 vertical, normalize broadcast loudness, and burn in animated 3-word yellow pop-up captions with your handle CTA.
+            </p>
+            <ul class="feat-list">
+              <li><span class="check">&#10003;</span><span>Ready-to-post <code>1080x1920</code> H.264/AAC MP4s for Shorts, Reels &amp; TikTok</span></li>
+              <li><span class="check">&#10003;</span><span>Peak-frame thumbnail JPG + JSON metadata with suggested title &amp; transcript</span></li>
+              <li><span class="check">&#10003;</span><span>Clean blurred-backdrop (<code>fit</code>) or center-crop (<code>fill</code>) framing</span></li>
+            </ul>
+            <div class="tiers">
+              <div class="tier">
+                <div class="tier-name">STARTER</div>
+                <div class="tier-price">$25</div>
+                <div class="tier-meta">3 Clips &middot; 2d</div>
+              </div>
+              <div class="tier">
+                <div class="tier-name">STANDARD</div>
+                <div class="tier-price">$75</div>
+                <div class="tier-meta">10 Clips &middot; 3d</div>
+              </div>
+              <div class="tier">
+                <div class="tier-name">MONTHLY</div>
+                <div class="tier-price">$220</div>
+                <div class="tier-meta">30 Clips &middot; 7d</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="live-output">
+      <h2 class="sec-title">Real Script Output Preview (Demo Mode)</h2>
+      <p class="sec-sub">Exact output generated in 0.8 seconds by <code>tools/analytics_reporter.py --demo</code>.</p>
+
+      <div class="demo-box">
+        <div class="code-line">$ python tools/analytics_reporter.py --demo &nbsp;# writes REPORT.md + metrics.csv + metrics_history.jsonl</div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-lbl">YOUTUBE SUBSCRIBERS</div>
+            <div class="kpi-val">48,250</div>
+            <div class="kpi-sub">+340 recent</div>
+          </div>
+          <div class="kpi gold">
+            <div class="kpi-lbl">TOTAL CHANNEL VIEWS</div>
+            <div class="kpi-val">3.42M</div>
+            <div class="kpi-sub">+50,140 recent</div>
+          </div>
+          <div class="kpi green">
+            <div class="kpi-lbl">INSTAGRAM FOLLOWERS</div>
+            <div class="kpi-val">19,400</div>
+            <div class="kpi-sub">+220 | 138 posts</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">7-DAY WATCH QUALITY</div>
+            <div class="kpi-val">68.4%</div>
+            <div class="kpi-sub">1,284.5h watch time</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Platform</th>
+              <th>Views</th>
+              <th>Engagement</th>
+              <th>Title / Caption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hi">
+              <td>2026-12-20</td>
+              <td>YouTube Short</td>
+              <td><strong>18,420</strong></td>
+              <td>912 likes &middot; 74 comments</td>
+              <td>Why 90% of AI Agents Fail in Production (3 Fixes)</td>
+            </tr>
+            <tr>
+              <td>2026-12-19</td>
+              <td>YouTube Short</td>
+              <td>12,780</td>
+              <td>640 likes &middot; 51 comments</td>
+              <td>I Replaced 4 Hours of Spreadsheet Work With One Script</td>
+            </tr>
+            <tr class="hi">
+              <td>2026-12-20</td>
+              <td>Instagram Reel</td>
+              <td><strong>11,240</strong></td>
+              <td>312 saves &middot; 148 shares</td>
+              <td>3 fixes before you deploy an AI agent</td>
+            </tr>
+            <tr>
+              <td>2026-12-16</td>
+              <td>YouTube Long</td>
+              <td>5,410</td>
+              <td>286 likes &middot; 42 comments</td>
+              <td>Full Walkthrough: Automating Weekly Client Reports</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="sec-title">Simple, Low-Friction Workflow</h2>
+      <p class="sec-sub">No hour-long discovery calls required — everything runs cleanly over async messages.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag">STEP 1</span></div>
+            <h3>Share Your Goal or Link</h3>
+            <p>Send the platforms you want tracked (YouTube / IG / Sheets) or a link to your latest podcast episode.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag tag-gold">STEP 2</span></div>
+            <h3>Preview a Working Demo</h3>
+            <p>Review a live <code>--demo</code> report or a free 28-second captioned sample clip before committing to a monthly pack.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="tag-row"><span class="tag tag-green">STEP 3</span></div>
+            <h3>Delivered Ready to Run</h3>
+            <p>Receive tested Python code + README (with safe <code>.env</code> setup) or ready-to-post <code>1080x1920</code> MP4 clips + thumbnails.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-panel">
+        <h2>Ready to Save Hours Every Week?</h2>
+        <p>
+          Message me your platforms or send your latest long-form video link — I'll reply with the cleanest automation plan or cut a free 28-second sample Short.
+        </p>
+        <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+          <!-- Replace # with your live Fiverr / Upwork profile URLs once published -->
+          <a href="https://www.fiverr.com/" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
+          <a href="https://www.upwork.com/" target="_blank" rel="noopener" class="btn btn-cyan">Hire on Upwork</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Built with Python, FFmpeg &amp; Whisper &middot; Sample Short clip credited to Sonia Shenoy under Creative Commons Attribution (CC BY).
+    </div>
+  </footer>
+</body>
+</html>

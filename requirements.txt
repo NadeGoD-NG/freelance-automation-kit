@@ -1,0 +1,7 @@
+yt-dlp
+faster-whisper
+av
+numpy
+Pillow
+requests
+edge-tts
