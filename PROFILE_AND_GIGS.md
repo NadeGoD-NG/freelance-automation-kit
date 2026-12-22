@@ -112,14 +112,14 @@
   > Here is a 30-second demo of it running live: [DEMO_LINK].
   > For your setup, I would deliver clean documented Python code using `.env` keys (no passwords shared) plus a one-line cron/LaunchAgent schedule within [X] days.
   > Quick question: do you prefer Google Sheets output, CSV/email, or both?
-  > Best, Yash
+  > Best, Yash | AutoReel Labs
 
 - **Proposal Template 2 — Podcast / Shorts Repurposing Jobs:**
   > Hi [Name], I run an automated FFmpeg + Whisper pipeline that turns long podcasts and YouTube talks into `1080x1920` Shorts/Reels with animated 3-word yellow captions, `-14 LUFS` audio, thumbnails, and suggested titles.
   > Here are 3 sample clips (from a CC-BY Sonia Shenoy Money Mindset video): [DEMO_LINK].
   > Happy to cut 1 free 28-second sample from your latest episode so you can check the caption style before ordering.
   > Just send the link or MP4 you'd like tested!
-  > Best, Yash
+  > Best, Yash | AutoReel Labs
 
 ---
 

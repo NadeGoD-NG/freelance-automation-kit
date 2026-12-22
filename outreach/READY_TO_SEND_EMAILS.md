@@ -29,7 +29,8 @@ How this works (shy-friendly, zero sales calls):
   > If you ever want 10–30 of these delivered every month from your podcast episodes on autopilot, just reply and I'll send simple pricing. Either way, great interview!
   >
   > Best,
-  > Yash
+  > Yash | AutoReel Labs
+  > https://nadegod-ng.github.io/freelance-automation-kit/
 
 ---
 
@@ -54,7 +55,8 @@ How this works (shy-friendly, zero sales calls):
   > I also build automated YouTube/Instagram analytics scripts and monthly Shorts packs (10–30 clips/month) for podcast teams. Happy to send simple pricing if helpful — keep the great episodes coming!
   >
   > Best,
-  > Yash
+  > Yash | AutoReel Labs
+  > https://nadegod-ng.github.io/freelance-automation-kit/
 
 ---
 
@@ -79,7 +81,8 @@ How this works (shy-friendly, zero sales calls):
   > If you ever want a steady batch of 10–30 clips cut from your episodes each month, just reply and I'll share flat pricing. Either way, keep up the brilliant show!
   >
   > Best,
-  > Yash
+  > Yash | AutoReel Labs
+  > https://nadegod-ng.github.io/freelance-automation-kit/
 
 ---
 
@@ -104,7 +107,8 @@ How this works (shy-friendly, zero sales calls):
   > If you'd like 20–30 captioned Shorts/Reels produced monthly from your long interviews (plus automated YouTube/IG performance reports), just reply and I'll send straightforward pricing.
   >
   > Best,
-  > Yash
+  > Yash | AutoReel Labs
+  > https://nadegod-ng.github.io/freelance-automation-kit/
 
 ---
 
@@ -129,4 +133,5 @@ How this works (shy-friendly, zero sales calls):
   > If you ever want 10–30 clips delivered every month on autopilot, reply anytime and I'll send simple pricing. Keep up the great interviews!
   >
   > Best,
-  > Yash
+  > Yash | AutoReel Labs
+  > https://nadegod-ng.github.io/freelance-automation-kit/

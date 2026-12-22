@@ -67,7 +67,8 @@ def main() -> None:
         "If you ever want 20-30 of these delivered every month on autopilot, just reply and I'll "
         "send simple pricing. Either way, keep up the great videos!\n\n"
         "Best,\n"
-        "Yash\n"
+        "Yash | AutoReel Labs\n"
+        "https://nadegod-ng.github.io/freelance-automation-kit/\n"
     ).format(name=args.name, topic=args.topic)
 
     with open(email_path, "w", encoding="utf-8") as f:
