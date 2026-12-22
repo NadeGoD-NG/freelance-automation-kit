@@ -53,22 +53,30 @@ def find_executable(name):
 
 
 def download_source(url, work_dir, max_seconds):
-    """Download a video URL using yt-dlp (uses partial range only when max_seconds > 0)."""
+    """Download a video URL fast (prefers HLS m3u8 segments when slicing with max_seconds > 0)."""
     ytdlp = find_executable("yt-dlp")
-    cmd = [ytdlp] if ytdlp else [sys.executable, "-m", "yt_dlp"]
-    cmd.append("--force-ipv4")
+    base_cmd = [ytdlp] if ytdlp else [sys.executable, "-m", "yt_dlp"]
+    base_cmd.append("--force-ipv4")
     if os.path.isfile("/usr/local/bin/node"):
-        cmd.extend(["--js-runtimes", "node:/usr/local/bin/node"])
+        base_cmd.extend(["--js-runtimes", "node:/usr/local/bin/node"])
     out_path = os.path.join(work_dir, "source.mkv")
-    cmd.extend([
-        "--no-check-certificates",
-        "-f", "bv[height<=720][vcodec^=avc]+ba/b[height<=720]/b",
-    ])
-    if int(max_seconds or 0) > 0:
-        cmd.extend(["--download-sections", f"*0-{int(max_seconds)}"])
-        print(f"Downloading up to {int(max_seconds)}s from {url} ...")
+    max_s = int(max_seconds or 0)
+
+    cmd = list(base_cmd) + ["--no-check-certificates"]
+    if max_s > 0:
+        # HLS (m3u8) streams slice cleanly by segment without downloading a full 400MB DASH file
+        cmd.extend([
+            "-f", "bv[protocol^=m3u8][height<=720][vcodec^=avc]+ba[protocol^=m3u8]/bv[protocol^=m3u8][height<=720]+ba[protocol^=m3u8]/bv[height<=720][vcodec^=avc]+ba/b[height<=720]/b",
+            "--download-sections", f"*0-{max_s}",
+            "--concurrent-fragments", "4",
+        ])
+        print(f"Downloading {max_s}s HLS slice from {url} ...")
     else:
+        cmd.extend([
+            "-f", "bv[height<=720][vcodec^=avc]+ba/b[height<=720]/b",
+        ])
         print(f"Downloading full video from {url} ...")
+
     cmd.extend([
         "--merge-output-format", "mkv",
         "-o", out_path,
