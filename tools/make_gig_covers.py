@@ -83,21 +83,25 @@ def make_gig1_cover(out_path):
         hy += 78
 
     # Subline & bullet checks
-    f_sub = load_font(28)
-    draw.text((68, 438), "Clean Python scripts delivering scheduled", font=f_sub, fill=(205, 220, 242))
-    draw.text((68, 476), "Markdown, CSV & Google Sheets dashboards.", font=f_sub, fill=(205, 220, 242))
+    f_sub = load_font(27)
+    draw.text((68, 422), "Clean Python scripts delivering scheduled", font=f_sub, fill=(205, 220, 242))
+    draw.text((68, 456), "Markdown, CSV & Google Sheets dashboards.", font=f_sub, fill=(205, 220, 242))
 
-    f_chk = load_font(25)
+    f_chk = load_font(24)
     checks = [
         "No password sharing (.env secured)",
         "Built-in --demo mode + full docs",
         "Runs on macOS, Linux, or cloud",
     ]
-    cy = 556
+    cy = 514
     for txt in checks:
         draw_check_icon(draw, 68, cy + 4, (0, 212, 255, 255), (8, 18, 34))
         draw.text((112, cy + 2), txt, font=f_chk, fill=(240, 246, 255))
-        cy += 48
+        cy += 44
+
+    # Matching AutoReel Labs pricing badge
+    draw.rounded_rectangle([68, 662, 628, 722], radius=16, fill=(14, 24, 48, 245), outline=(255, 215, 70, 220), width=2)
+    draw.text((98, 680), "AUTOREEL LABS  |  STARTING AT $15", font=load_font(24), fill=(255, 215, 85))
 
     # Right-side mock terminal / KPI report card
     cx0, cy0, cx1, cy1 = 768, 108, 1212, 684
@@ -157,21 +161,25 @@ def make_gig2_cover(out_path, thumb_path=None):
         hy += 80
 
     # Subtitle & feature pills
-    f_sub = load_font(28)
-    draw.text((68, 445), "FFmpeg + Whisper vertical editing ready for", font=f_sub, fill=(214, 228, 220))
-    draw.text((68, 483), "YouTube Shorts, Instagram Reels & TikTok.", font=f_sub, fill=(214, 228, 220))
+    f_sub = load_font(27)
+    draw.text((68, 424), "FFmpeg + Whisper vertical editing ready for", font=f_sub, fill=(214, 228, 220))
+    draw.text((68, 458), "YouTube Shorts, Instagram Reels & TikTok.", font=f_sub, fill=(214, 228, 220))
 
-    f_chk = load_font(25)
+    f_chk = load_font(24)
     feats = [
         "1080x1920 + -14 LUFS loudness",
         "Yellow active-word captions",
         "Thumbnails + suggested titles",
     ]
-    fy = 562
+    fy = 514
     for txt in feats:
         draw_check_icon(draw, 68, fy + 4, (255, 215, 70, 255), (16, 20, 18))
         draw.text((112, fy + 2), txt, font=f_chk, fill=(242, 248, 244))
-        fy += 48
+        fy += 44
+
+    # Matching AutoReel Labs pricing badge
+    draw.rounded_rectangle([68, 662, 628, 722], radius=16, fill=(14, 28, 24, 245), outline=(255, 215, 70, 220), width=2)
+    draw.text((98, 680), "AUTOREEL LABS  |  STARTING AT $15", font=load_font(24), fill=(255, 215, 85))
 
     # Right-side rounded phone frame
     px0, py0, px1, py1 = 860, 56, 1200, 712
