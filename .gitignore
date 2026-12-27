@@ -11,4 +11,8 @@ __pycache__/
 work/
 demos/shorts_output/
 outreach/samples/
+outreach/prospects_template.csv
+outreach/REDDIT_POSTS.md
+UPWORK_PROFILE.md
+FIVERR_GIG3_AI_SPOKESPERSON.md
 .DS_Store

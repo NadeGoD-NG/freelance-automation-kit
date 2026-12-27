@@ -53,40 +53,40 @@ def find_executable(name):
 
 
 def download_source(url, work_dir, max_seconds):
-    """Download a video URL fast (prefers HLS m3u8 segments when slicing with max_seconds > 0)."""
+    """Download a video URL reliably over IPv4 via native yt-dlp, then slice locally if max_seconds > 0."""
     ytdlp = find_executable("yt-dlp")
     base_cmd = [ytdlp] if ytdlp else [sys.executable, "-m", "yt_dlp"]
     base_cmd.append("--force-ipv4")
     if os.path.isfile("/usr/local/bin/node"):
         base_cmd.extend(["--js-runtimes", "node:/usr/local/bin/node"])
+    raw_path = os.path.join(work_dir, "raw_source.mp4")
     out_path = os.path.join(work_dir, "source.mkv")
     max_s = int(max_seconds or 0)
 
-    cmd = list(base_cmd) + ["--no-check-certificates"]
-    if max_s > 0:
-        # HLS (m3u8) streams slice cleanly by segment without downloading a full 400MB DASH file
-        cmd.extend([
-            "-f", "bv[protocol^=m3u8][height<=720][vcodec^=avc]+ba[protocol^=m3u8]/bv[protocol^=m3u8][height<=720]+ba[protocol^=m3u8]/bv[height<=720][vcodec^=avc]+ba/b[height<=720]/b",
-            "--download-sections", f"*0-{max_s}",
-            "--concurrent-fragments", "4",
-        ])
-        print(f"Downloading {max_s}s HLS slice from {url} ...")
-    else:
-        cmd.extend([
-            "-f", "bv[height<=720][vcodec^=avc]+ba/b[height<=720]/b",
-        ])
-        print(f"Downloading full video from {url} ...")
-
-    cmd.extend([
-        "--merge-output-format", "mkv",
-        "-o", out_path,
+    print(f"Downloading video over IPv4 from {url} ...")
+    cmd = list(base_cmd) + [
+        "--no-check-certificates",
+        "-f", "b[height<=720][ext=mp4]/b[ext=mp4]/bv[height<=720][vcodec^=avc]+ba[ext=m4a]/b[height<=720]/b",
+        "--merge-output-format", "mp4",
+        "-o", raw_path,
         url,
-    ])
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
-    if res.returncode != 0 or not os.path.isfile(out_path):
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+    if res.returncode != 0 or not os.path.isfile(raw_path):
         tail = (res.stderr or res.stdout or "")[-600:]
         raise RuntimeError(f"yt-dlp download failed:\n{tail}")
-    return out_path
+
+    if max_s > 0:
+        ff_cmd = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-ss", "20", "-t", str(max_s), "-i", raw_path,
+            "-c", "copy", out_path,
+        ]
+        fres = subprocess.run(ff_cmd, capture_output=True, text=True, timeout=60)
+        if fres.returncode == 0 and os.path.isfile(out_path) and os.path.getsize(out_path) > 50_000:
+            os.remove(raw_path)
+            return out_path
+    return raw_path
 
 
 def probe_video_info(path):
