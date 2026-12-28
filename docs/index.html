@@ -136,6 +136,32 @@
     .tier-price { font-size: 1.2rem; color: var(--gold); font-weight: 800; margin: 2px 0; }
     .tier-meta { font-size: 0.76rem; color: var(--body); }
 
+    /* Vertical AI UGC Video Showcase */
+    .ugc-showcase {
+      display: grid; grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 40px; align-items: center;
+      background: var(--card); border: 1px solid rgba(0, 212, 255, 0.42);
+      border-radius: 24px; padding: 32px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    }
+    @media (max-width: 780px) {
+      .ugc-showcase { grid-template-columns: 1fr; justify-items: center; padding: 24px; gap: 28px; }
+    }
+    .phone-frame {
+      width: 100%; max-width: 310px; aspect-ratio: 9 / 16;
+      background: #060d1b; border-radius: 28px; padding: 8px;
+      border: 2px solid rgba(255, 215, 70, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 28px rgba(0, 212, 255, 0.14);
+      overflow: hidden;
+    }
+    .phone-frame video {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; border-radius: 20px; background: #060d1b;
+    }
+    .ugc-copy h3 { color: var(--white); font-size: 1.7rem; line-height: 1.2; margin-bottom: 12px; }
+    .ugc-copy p { color: var(--body); font-size: 1rem; margin-bottom: 18px; }
+    .ugc-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+
     /* Live output preview box */
     .demo-box {
       background: #091224; border: 1px solid rgba(0, 212, 255, 0.48);
@@ -179,6 +205,7 @@
       <div class="brand"><span class="brand-dot"></span> AutoReel Labs</div>
       <nav class="nav-links">
         <a href="#services">Services</a>
+        <a href="#ugc-showcase">AI Video Demo</a>
         <a href="#live-output">Sample Output</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#contact" class="btn btn-gold">Get a Free Sample</a>
@@ -188,7 +215,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">PYTHON AUTOMATION &nbsp;|&nbsp; SHORT-FORM PIPELINES</span>
+      <span class="eyebrow">PYTHON AUTOMATION &nbsp;|&nbsp; CAPTIONED SHORTS &nbsp;|&nbsp; AI UGC VIDEO ADS</span>
       <h1>
         Automate Your <span class="gold">Social Analytics</span> &amp; Turn Long Videos Into <span class="cyan">Captioned Shorts</span>.
       </h1>
@@ -324,6 +351,58 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="ugc-showcase">
+      <h2 class="sec-title">Watch Live AI UGC Ad Demo</h2>
+      <p class="sec-sub">Press play — wait for the twist at <code>0:16</code>. Produced end-to-end with zero actors, zero studio, and -14 LUFS audio.</p>
+
+      <div class="ugc-showcase">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/demo3_ugc_poster.jpg">
+            <source src="assets/demo3_ai_ugc_ad_web.mp4" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+
+        <div class="ugc-copy">
+          <div class="tag-row">
+            <span class="tag tag-gold">9:16 &amp; 16:9</span>
+            <span class="tag">Natural Lip Sync</span>
+            <span class="tag tag-green">24h Delivery</span>
+          </div>
+          <h3>100% AI Spokesperson. Zero Actors. Zero Reshoots.</h3>
+          <p>
+            A realistic handheld skincare ad generated from scratch — natural lip sync, consistent product interaction across extended scenes, dynamic word-by-word captions, and ducked studio music ready for Meta Ads, TikTok, Instagram Reels, or landing pages.
+          </p>
+          <ul class="feat-list">
+            <li><span class="check">&#10003;</span><span>Script-to-finished-ad in 24 hours with zero actor booking or shipping delays</span></li>
+            <li><span class="check">&#10003;</span><span>Test 3 distinct hooks side-by-side before scaling ad spend</span></li>
+            <li><span class="check">&#10003;</span><span>Custom product B-roll, website UI &amp; brand CTA outro included</span></li>
+          </ul>
+          <div class="ugc-tiers">
+            <div class="tier">
+              <div class="tier-name">HOOK AD</div>
+              <div class="tier-price">$20</div>
+              <div class="tier-meta">15-20s &middot; 1d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">PRODUCT AD</div>
+              <div class="tier-price">$55</div>
+              <div class="tier-meta">30-35s &middot; 2d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">3-HOOK PACK</div>
+              <div class="tier-price">$125</div>
+              <div class="tier-meta">3 Ads &middot; 3d</div>
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
+            <a href="mailto:autoreellabs@gmail.com?subject=AI%20UGC%20Video%20Ad%20%E2%80%94%20Project%20Inquiry" class="btn btn-ghost">Email autoreellabs@gmail.com</a>
+          </div>
+        </div>
       </div>
     </section>
 
