@@ -162,6 +162,30 @@
     .ugc-copy p { color: var(--body); font-size: 1rem; margin-bottom: 18px; }
     .ugc-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
 
+    /* Widescreen 16:9 3D SaaS Launch Trailer Showcase */
+    .saas-showcase {
+      margin-top: 28px;
+      display: grid; grid-template-columns: 1.25fr 1fr;
+      gap: 36px; align-items: center;
+      background: var(--card); border: 1px solid rgba(255, 215, 70, 0.36);
+      border-radius: 24px; padding: 32px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    }
+    @media (max-width: 900px) {
+      .saas-showcase { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+    }
+    .cinema-frame {
+      width: 100%; aspect-ratio: 16 / 9;
+      background: #060d1b; border-radius: 20px; padding: 6px;
+      border: 2px solid rgba(0, 212, 255, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 28px rgba(0, 212, 255, 0.14);
+      overflow: hidden;
+    }
+    .cinema-frame video {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; border-radius: 14px; background: #060d1b;
+    }
+
     /* Live output preview box */
     .demo-box {
       background: #091224; border: 1px solid rgba(0, 212, 255, 0.48);
@@ -355,8 +379,8 @@
     </section>
 
     <section id="ugc-showcase">
-      <h2 class="sec-title">Watch Live AI UGC + 3D Product Ad Demo</h2>
-      <p class="sec-sub">Press play — AI UGC hook (<code>0:00</code>), exact-logo 3D studio bottle shot (<code>0:16</code>), and 3D brand bumper (<code>0:20</code>). Zero actors, zero AI logo warping, -14 LUFS audio.</p>
+      <h2 class="sec-title">Watch Live AI &amp; 3D Video Demos</h2>
+      <p class="sec-sub">Zero actors, zero studio shoots, zero AI logo warping. Explore both our <code>9:16</code> Hybrid AI UGC product ad and <code>16:9</code> 3D SaaS launch trailer below.</p>
 
       <div class="ugc-showcase">
         <div class="phone-frame">
@@ -401,6 +425,37 @@
           <div class="hero-actions" style="margin-bottom:0;">
             <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
             <a href="mailto:autoreellabs@gmail.com?subject=AI%20UGC%20Video%20Ad%20%E2%80%94%20Project%20Inquiry" class="btn btn-ghost">Email autoreellabs@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="saas-trailer" class="saas-showcase">
+        <div class="cinema-frame">
+          <video controls playsinline preload="metadata" poster="assets/demo4_saas_poster.jpg">
+            <source src="assets/demo4_saas_trailer_web.mp4" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+
+        <div class="ugc-copy">
+          <div class="tag-row">
+            <span class="tag">Blender 3D</span>
+            <span class="tag tag-gold">16:9 &amp; 9:16</span>
+            <span class="tag tag-green">48h Delivery</span>
+          </div>
+          <h3>3D MacBook &amp; iPhone SaaS Launch Trailers.</h3>
+          <p>
+            Turn flat app screenshots or screen recordings into an Apple-keynote 3D hardware reveal — space-black MacBook Pro + titanium iPhone, studio rim lighting, and a custom 3D brand bumper ready for Product Hunt, landing pages, or ads.
+          </p>
+          <ul class="feat-list">
+            <li><span class="check">&#10003;</span><span>Drop in your exact desktop &amp; mobile UI (PNG or MP4)</span></li>
+            <li><span class="check">&#10003;</span><span>16:9 widescreen + 9:16 vertical social cut available</span></li>
+            <li><span class="check">&#10003;</span><span>Custom 3D brand logo outro + -14 LUFS sound design</span></li>
+          </ul>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="https://www.upwork.com/freelancers/~0172ff0c9d98bd1295" target="_blank" rel="noopener" class="btn btn-cyan">Hire on Upwork</a>
+            <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
+            <a href="mailto:autoreellabs@gmail.com?subject=3D%20SaaS%20Launch%20Trailer%20%E2%80%94%20Project%20Inquiry" class="btn btn-ghost">Email autoreellabs@gmail.com</a>
           </div>
         </div>
       </div>
