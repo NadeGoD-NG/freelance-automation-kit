@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoReel Labs — Python Analytics Automation &amp; Captioned Shorts Pipelines</title>
+  <title>AutoReel Labs — 3D SaaS Launch Trailers, Data Films &amp; Exact-Logo 3D Product Ads</title>
   <link rel="icon" type="image/png" href="favicon.png" />
-  <meta name="description" content="Custom Python analytics automations (YouTube, Instagram, Google Sheets) and automated 9:16 captioned Shorts &amp; Reels pipelines for creators and small businesses." />
+  <meta name="description" content="Watermark-free Blender 3D SaaS launch trailers, editorial chart-animation data films, and exact-logo 3D product ads — plus custom Python analytics automation." />
   <style>
     :root {
       --bg-top: #0a142a;
@@ -15,6 +15,7 @@
       --cyan: #00d4ff;
       --gold: #ffd746;
       --green: #5cf2a5;
+      --vermilion: #ff6b4a;
       --white: #ffffff;
       --body: #dbe7f5;
       --muted: #98b2d4;
@@ -53,7 +54,7 @@
       width: 11px; height: 11px; border-radius: 50%;
       background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
     }
-    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 0.94rem; font-weight: 600; }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 0.94rem; font-weight: 600; flex-wrap: wrap; }
     .nav-links a { color: var(--body); }
     .nav-links a:hover { color: var(--cyan); text-decoration: none; }
     .btn {
@@ -70,7 +71,7 @@
     }
 
     /* Hero */
-    .hero { padding: 68px 0 46px; }
+    .hero { padding: 64px 0 40px; }
     .eyebrow {
       display: inline-block; padding: 6px 14px; border-radius: 999px;
       background: rgba(0, 212, 255, 0.14); border: 1px solid rgba(0, 212, 255, 0.55);
@@ -79,12 +80,12 @@
     }
     h1 {
       font-size: clamp(2.1rem, 4.4vw, 3.35rem); line-height: 1.12;
-      color: var(--white); font-weight: 800; max-width: 820px; margin-bottom: 18px;
+      color: var(--white); font-weight: 800; max-width: 860px; margin-bottom: 18px;
     }
     h1 .gold { color: var(--gold); }
     h1 .cyan { color: var(--cyan); }
-    .hero p { font-size: 1.12rem; color: var(--body); max-width: 680px; margin-bottom: 28px; }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+    .hero p { font-size: 1.12rem; color: var(--body); max-width: 720px; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
     .trust-row {
       display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem;
     }
@@ -93,12 +94,13 @@
       display: inline-flex; align-items: center; justify-content: center;
       width: 20px; height: 20px; border-radius: 6px;
       background: var(--green); color: var(--ink); font-weight: 900; font-size: 0.78rem;
+      flex-shrink: 0;
     }
 
     /* Sections */
-    section { padding: 48px 0; }
+    section { padding: 44px 0; }
     .sec-title { font-size: 1.85rem; color: var(--white); font-weight: 800; margin-bottom: 8px; }
-    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 680px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
 
     /* Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
@@ -118,6 +120,7 @@
     }
     .tag-gold { background: rgba(255, 215, 70, 0.14); color: var(--gold); border-color: rgba(255, 215, 70, 0.42); }
     .tag-green { background: rgba(92, 242, 165, 0.14); color: var(--green); border-color: rgba(92, 242, 165, 0.42); }
+    .tag-vermilion { background: rgba(255, 107, 74, 0.14); color: var(--vermilion); border-color: rgba(255, 107, 74, 0.42); }
     .card h3 { color: var(--white); font-size: 1.32rem; margin-bottom: 10px; }
     .card p { color: var(--body); font-size: 0.96rem; margin-bottom: 16px; }
     .feat-list { list-style: none; margin-bottom: 20px; display: grid; gap: 8px; font-size: 0.93rem; }
@@ -136,8 +139,46 @@
     .tier-price { font-size: 1.2rem; color: var(--gold); font-weight: 800; margin: 2px 0; }
     .tier-meta { font-size: 0.76rem; color: var(--body); }
 
-    /* Vertical AI UGC Video Showcase */
+    /* Widescreen 16:9 3D SaaS Launch Trailer Showcase */
+    .saas-showcase {
+      display: grid; grid-template-columns: 1.25fr 1fr;
+      gap: 36px; align-items: center;
+      background: var(--card); border: 1px solid rgba(255, 215, 70, 0.42);
+      border-radius: 24px; padding: 32px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    }
+    .data-showcase {
+      margin-top: 28px;
+      display: grid; grid-template-columns: 1fr 1.25fr;
+      gap: 36px; align-items: center;
+      background: var(--card); border: 1px solid rgba(255, 107, 74, 0.42);
+      border-radius: 24px; padding: 32px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+    }
+    @media (max-width: 900px) {
+      .saas-showcase, .data-showcase { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+    }
+    .cinema-frame {
+      width: 100%; aspect-ratio: 16 / 9;
+      background: #060d1b; border-radius: 20px; padding: 6px;
+      border: 2px solid rgba(0, 212, 255, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 28px rgba(0, 212, 255, 0.14);
+      overflow: hidden;
+    }
+    .cinema-frame.editorial {
+      border-color: rgba(255, 107, 74, 0.65);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 28px rgba(255, 107, 74, 0.14);
+      background: #f6f1e7;
+    }
+    .cinema-frame video {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; border-radius: 14px; background: #060d1b;
+    }
+    .cinema-frame.editorial video { background: #f6f1e7; }
+
+    /* Vertical 3D Product Ads Showcase */
     .ugc-showcase {
+      margin-top: 28px;
       display: grid; grid-template-columns: minmax(260px, 340px) 1fr;
       gap: 40px; align-items: center;
       background: var(--card); border: 1px solid rgba(0, 212, 255, 0.42);
@@ -161,30 +202,6 @@
     .ugc-copy h3 { color: var(--white); font-size: 1.7rem; line-height: 1.2; margin-bottom: 12px; }
     .ugc-copy p { color: var(--body); font-size: 1rem; margin-bottom: 18px; }
     .ugc-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
-
-    /* Widescreen 16:9 3D SaaS Launch Trailer Showcase */
-    .saas-showcase {
-      margin-top: 28px;
-      display: grid; grid-template-columns: 1.25fr 1fr;
-      gap: 36px; align-items: center;
-      background: var(--card); border: 1px solid rgba(255, 215, 70, 0.36);
-      border-radius: 24px; padding: 32px;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
-    }
-    @media (max-width: 900px) {
-      .saas-showcase { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
-    }
-    .cinema-frame {
-      width: 100%; aspect-ratio: 16 / 9;
-      background: #060d1b; border-radius: 20px; padding: 6px;
-      border: 2px solid rgba(0, 212, 255, 0.55);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 28px rgba(0, 212, 255, 0.14);
-      overflow: hidden;
-    }
-    .cinema-frame video {
-      width: 100%; height: 100%; display: block;
-      object-fit: cover; border-radius: 14px; background: #060d1b;
-    }
 
     /* Live output preview box */
     .demo-box {
@@ -219,7 +236,7 @@
       padding: 38px 28px; text-align: center;
     }
     .cta-panel h2 { color: var(--white); font-size: 2rem; margin-bottom: 10px; }
-    .cta-panel p { color: var(--body); max-width: 600px; margin: 0 auto 24px; }
+    .cta-panel p { color: var(--body); max-width: 640px; margin: 0 auto 24px; }
     footer { padding: 34px 0 48px; text-align: center; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
@@ -228,41 +245,228 @@
     <div class="wrap nav">
       <div class="brand"><span class="brand-dot"></span> AutoReel Labs</div>
       <nav class="nav-links">
+        <a href="#saas-trailer">3D SaaS Trailers</a>
+        <a href="#data-film">Data Films</a>
+        <a href="#ugc-showcase">3D Product Ads</a>
         <a href="#services">Services</a>
-        <a href="#ugc-showcase">AI Video Demo</a>
-        <a href="#live-output">Sample Output</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#contact" class="btn btn-gold">Get a Free Sample</a>
+        <a href="#contact" class="btn btn-gold">Free 3s Render</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">PYTHON AUTOMATION &nbsp;|&nbsp; CAPTIONED SHORTS &nbsp;|&nbsp; AI UGC VIDEO ADS</span>
+      <span class="eyebrow">100% WATERMARK-FREE &nbsp;|&nbsp; BLENDER 3D &nbsp;|&nbsp; DATA MOTION FILMS</span>
       <h1>
-        Automate Your <span class="gold">Social Analytics</span> &amp; Turn Long Videos Into <span class="cyan">Captioned Shorts</span>.
+        Studio-Lit <span class="gold">3D SaaS Launch Trailers</span>, <span class="cyan">Editorial Data Films</span> &amp; Exact-Logo 3D Product Ads.
       </h1>
       <p>
-        I build clean, self-owned Python reporting scripts (YouTube, Instagram, Google Sheets) and automated FFmpeg + Whisper video repurposing pipelines for creators, podcasters, and small teams — delivered fast with zero password sharing.
+        Turn flat app screenshots, metrics CSVs, and product labels into crisp, watermark-free video assets built for Product Hunt launches, landing pages, and paid social — rendered natively in Blender 3D and Python with zero AI text warping.
       </p>
       <div class="hero-actions">
-        <a href="#services" class="btn btn-gold">View Services &amp; Pricing</a>
-        <a href="#live-output" class="btn btn-ghost">See Live Demo Output</a>
+        <a href="#saas-trailer" class="btn btn-gold">Watch 3D Demos</a>
+        <a href="#contact" class="btn btn-ghost">Claim a Free 3s UI Render</a>
       </div>
       <div class="trust-row">
-        <span><span class="check">&#10003;</span> Zero password sharing (.env API keys only)</span>
-        <span><span class="check">&#10003;</span> Clean documented Python code you own</span>
-        <span><span class="check">&#10003;</span> Async text-first workflow &amp; 2-3 day turnaround</span>
+        <span><span class="check">&#10003;</span> 100% watermark-free native rendering</span>
+        <span><span class="check">&#10003;</span> Exact UI screenshots &amp; brand labels (zero warping)</span>
+        <span><span class="check">&#10003;</span> 24–48h async delivery &middot; 16:9 + 9:16 exports</span>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <h2 class="sec-title">Featured Watermark-Free Video Showcase</h2>
+      <p class="sec-sub">Real production templates ready for your exact app UI, CSV metrics, or product packaging.</p>
+
+      <!-- 1. Primary: 3D SaaS Launch Trailer -->
+      <div id="saas-trailer" class="saas-showcase">
+        <div class="cinema-frame">
+          <video controls playsinline preload="metadata" poster="assets/demo4_saas_poster.jpg">
+            <source src="assets/demo4_saas_trailer_web.mp4" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+
+        <div class="ugc-copy">
+          <div class="tag-row">
+            <span class="tag">Blender 3D</span>
+            <span class="tag tag-gold">16:9 &amp; 9:16</span>
+            <span class="tag tag-green">48h Delivery</span>
+          </div>
+          <h3>3D MacBook &amp; iPhone SaaS Launch Trailers.</h3>
+          <p>
+            Turn flat app screenshots or screen recordings into an Apple-keynote 3D hardware reveal — space-black MacBook Pro + titanium iPhone, studio rim lighting, and a custom 3D brand bumper ready for Product Hunt, Launch HN, landing pages, or ads.
+          </p>
+          <ul class="feat-list">
+            <li><span class="check">&#10003;</span><span>Drop in your exact desktop &amp; mobile UI (PNG or MP4)</span></li>
+            <li><span class="check">&#10003;</span><span>16:9 widescreen + 9:16 vertical social cut included</span></li>
+            <li><span class="check">&#10003;</span><span>Custom 3D brand logo outro + -14 LUFS sound design</span></li>
+          </ul>
+          <div class="ugc-tiers">
+            <div class="tier">
+              <div class="tier-name">HERO CLIP</div>
+              <div class="tier-price">$250</div>
+              <div class="tier-meta">8–10s &middot; 48h</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">LAUNCH CUT</div>
+              <div class="tier-price">$500</div>
+              <div class="tier-meta">20–30s &middot; 3d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">FULL KIT</div>
+              <div class="tier-price">$800</div>
+              <div class="tier-meta">16:9 + 9:16 + Data</div>
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="mailto:autoreellabs@gmail.com?subject=3D%20SaaS%20Launch%20Trailer%20%E2%80%94%20Free%203s%20Preview" class="btn btn-gold">Get Free 3s UI Render</a>
+            <a href="https://www.upwork.com/freelancers/~0172ff0c9d98bd1295" target="_blank" rel="noopener" class="btn btn-cyan">Hire on Upwork</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. New: Editorial Data & Chart Animation Film -->
+      <div id="data-film" class="data-showcase">
+        <div class="ugc-copy">
+          <div class="tag-row">
+            <span class="tag tag-vermilion">Data Film</span>
+            <span class="tag tag-gold">CSV-Driven</span>
+            <span class="tag tag-green">Zero Watermarks</span>
+          </div>
+          <h3>Editorial Chart Animation &amp; KPI Recap Films.</h3>
+          <p>
+            Turn growth numbers, benchmark CSVs, or quarterly metrics into publication-grade animated bar-chart races and KPI storyboards — frame-accurate, 100% watermark-free, and matched to your brand palette.
+          </p>
+          <ul class="feat-list">
+            <li><span class="check">&#10003;</span><span>Exact numbers interpolated straight from your CSV (zero hallucinations)</span></li>
+            <li><span class="check">&#10003;</span><span>Gliding rank transitions, synced totals &amp; leader callouts</span></li>
+            <li><span class="check">&#10003;</span><span>Exports cleanly in both 16:9 (decks/YouTube) &amp; 9:16 (Reels/LinkedIn)</span></li>
+          </ul>
+          <div class="ugc-tiers">
+            <div class="tier">
+              <div class="tier-name">SINGLE FILM</div>
+              <div class="tier-price">$150</div>
+              <div class="tier-meta">12–20s &middot; 2d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">DUAL PACK</div>
+              <div class="tier-price">$275</div>
+              <div class="tier-meta">16:9 + 9:16 &middot; 2d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">MONTHLY</div>
+              <div class="tier-price">$400</div>
+              <div class="tier-meta">4 CSV Films/mo</div>
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="mailto:autoreellabs@gmail.com?subject=Editorial%20Data%20Film%20%E2%80%94%20Project%20Inquiry" class="btn btn-gold">Turn My CSV Into Video</a>
+            <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-ghost">Order on Fiverr</a>
+          </div>
+        </div>
+
+        <div class="cinema-frame editorial">
+          <video controls playsinline preload="metadata" poster="assets/demo5_chart_poster.jpg">
+            <source src="assets/demo5_chart_animation_web.mp4" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+      </div>
+
+      <!-- 3. Secondary: Exact-Logo 3D Product Ads (#ugc-showcase anchor preserved) -->
+      <div id="ugc-showcase" class="ugc-showcase">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/demo3_ugc_poster.jpg">
+            <source src="assets/demo3_ai_ugc_ad_web.mp4?v=2" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+
+        <div class="ugc-copy">
+          <div class="tag-row">
+            <span class="tag tag-gold">Exact-Logo 3D</span>
+            <span class="tag">CSV A/B Hooks</span>
+            <span class="tag tag-green">24–48h Delivery</span>
+          </div>
+          <h3>Exact-Logo 3D Product Shots &amp; DTC Ad Packs.</h3>
+          <p>
+            Pure AI video warps bottle labels — our hybrid Blender 3D pipeline solves it with a razor-sharp <strong>3D studio hero shot</strong> using your <em>exact</em> PNG label UV-mapped onto the bottle, paired with custom <strong>3D brand bumpers</strong> and CSV-driven A/B hook variants.
+          </p>
+          <ul class="feat-list">
+            <li><span class="check">&#10003;</span><span><strong>Exact packaging fidelity</strong> &middot; Zero warped brand names or ingredient text</span></li>
+            <li><span class="check">&#10003;</span><span><strong>1 Template &times; CSV = N Ads</strong> &middot; Fast hook/CTA split tests for Meta &amp; TikTok</span></li>
+            <li><span class="check">&#10003;</span><span><strong>-14 LUFS broadcast mix</strong> &middot; Ready to upload straight to ad managers</span></li>
+          </ul>
+          <div class="ugc-tiers">
+            <div class="tier">
+              <div class="tier-name">3D HERO</div>
+              <div class="tier-price">$150</div>
+              <div class="tier-meta">5–10s &middot; 2d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">PRODUCT AD</div>
+              <div class="tier-price">$250</div>
+              <div class="tier-meta">20–30s &middot; 2d</div>
+            </div>
+            <div class="tier">
+              <div class="tier-name">A/B PACK</div>
+              <div class="tier-price">$400</div>
+              <div class="tier-meta">3 Hook Variants</div>
+            </div>
+          </div>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="mailto:autoreellabs@gmail.com?subject=Exact-Logo%203D%20Product%20Shot%20%E2%80%94%20Free%205s%20Preview" class="btn btn-gold">Get Free 5s Bottle Render</a>
+            <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-ghost">Order on Fiverr</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="services">
-      <h2 class="sec-title">Three Focused Services</h2>
-      <p class="sec-sub">Fixed-scope packages built to save creators &amp; founders 5–10 hours every single week.</p>
+      <h2 class="sec-title">Additional Studio &amp; Automation Services</h2>
+      <p class="sec-sub">Fixed-scope packages across product motion, automated reporting, and short-form delivery.</p>
 
       <div class="grid-3">
         <!-- Service 1 -->
+        <article class="card">
+          <img src="assets/gig3_ai_spokesperson_cover.png" alt="3D Product Ads and SaaS Trailers Cover" class="card-img" />
+          <div class="card-body">
+            <div class="tag-row">
+              <span class="tag tag-gold">Blender 3D</span>
+              <span class="tag">CSV Variants</span>
+              <span class="tag tag-green">Watermark-Free</span>
+            </div>
+            <h3>3D Product Shots &amp; SaaS Launch Trailers</h3>
+            <p>
+              Native Blender 3D hardware sweeps for SaaS products and studio-lit exact-logo bottle hero shots for DTC skincare &amp; CPG brands — zero AI label warping, delivered in 16:9 and 9:16.
+            </p>
+            <ul class="feat-list">
+              <li><span class="check">&#10003;</span><span>Exact UI screens &amp; PNG packaging UV-mapped cleanly</span></li>
+              <li><span class="check">&#10003;</span><span>Batch CSV A/B hook/CTA testing variants</span></li>
+              <li><span class="check">&#10003;</span><span>Custom 3D brand bumper + -14 LUFS audio</span></li>
+            </ul>
+            <div class="tiers">
+              <div class="tier">
+                <div class="tier-name">HERO</div>
+                <div class="tier-price">$150</div>
+                <div class="tier-meta">5–10s &middot; 2d</div>
+              </div>
+              <div class="tier">
+                <div class="tier-name">LAUNCH</div>
+                <div class="tier-price">$250</div>
+                <div class="tier-meta">8–10s SaaS</div>
+              </div>
+              <div class="tier">
+                <div class="tier-name">FULL KIT</div>
+                <div class="tier-price">$800</div>
+                <div class="tier-meta">Trailer + Data</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Service 2 -->
         <article class="card">
           <img src="assets/gig1_automation_cover.png" alt="Python Social Analytics Automation Cover" class="card-img" />
           <div class="card-body">
@@ -271,13 +475,13 @@
               <span class="tag tag-gold">YouTube &amp; IG APIs</span>
               <span class="tag tag-green">Google Sheets</span>
             </div>
-            <h3>Custom Python Scripts &amp; Google Sheets Bots</h3>
+            <h3>Python Analytics &amp; Automated Reporting Bots</h3>
             <p>
-              Stop manually copying stats into spreadsheets. One Python script fetches your latest YouTube Data API v3 and Meta Instagram Graph API metrics, writes an executive Markdown summary, appends flat CSV history, and pushes straight to Google Sheets on autopilot.
+              Stop manually copying stats into spreadsheets. One Python script fetches your latest YouTube Data API v3 and Meta Instagram Graph API metrics, logs CSV history, and feeds Google Sheets or editorial data films on autopilot.
             </p>
             <ul class="feat-list">
               <li><span class="check">&#10003;</span><span>Built-in <code>--demo</code> mode to preview reports before adding keys</span></li>
-              <li><span class="check">&#10003;</span><span>Automated top-video ranking &amp; data-backed content action insights</span></li>
+              <li><span class="check">&#10003;</span><span>Automated top-video ranking &amp; data-backed action insights</span></li>
               <li><span class="check">&#10003;</span><span>Schedules cleanly on macOS LaunchAgent, Linux cron, or cloud</span></li>
             </ul>
             <div class="tiers">
@@ -300,22 +504,22 @@
           </div>
         </article>
 
-        <!-- Service 2 -->
+        <!-- Service 3 -->
         <article class="card">
-          <img src="assets/gig2_shorts_cover.png" alt="Podcast & Long Video to Captioned Shorts Cover" class="card-img" />
+          <img src="assets/gig2_shorts_cover.png" alt="Automated Captioned Shorts and Reels Cover" class="card-img" />
           <div class="card-body">
             <div class="tag-row">
               <span class="tag tag-gold">1080x1920 9:16</span>
               <span class="tag">Active Captions</span>
               <span class="tag tag-green">-14 LUFS Audio</span>
             </div>
-            <h3>Viral Captioned YouTube Shorts &amp; Reels</h3>
+            <h3>Captioned Shorts &amp; Reels (On Request)</h3>
             <p>
-              Send a YouTube link or raw MP4 of your podcast, lecture, or interview. I extract the sharpest hook moments, reframe to 9:16 vertical, normalize broadcast loudness, and burn in animated 3-word yellow pop-up captions with your handle CTA.
+              Send a raw MP4 or video link. I reframe to 9:16 vertical, normalize broadcast loudness, and burn in animated 3-word pop-up captions with peak-frame thumbnails ready for Shorts, Reels &amp; TikTok.
             </p>
             <ul class="feat-list">
-              <li><span class="check">&#10003;</span><span>Ready-to-post <code>1080x1920</code> H.264/AAC MP4s for Shorts, Reels &amp; TikTok</span></li>
-              <li><span class="check">&#10003;</span><span>Peak-frame thumbnail JPG + JSON metadata with suggested title &amp; transcript</span></li>
+              <li><span class="check">&#10003;</span><span>Ready-to-post <code>1080x1920</code> H.264/AAC MP4 exports</span></li>
+              <li><span class="check">&#10003;</span><span>Peak-frame thumbnail JPG + JSON metadata &amp; transcript</span></li>
               <li><span class="check">&#10003;</span><span>Clean blurred-backdrop (<code>fit</code>) or center-crop (<code>fill</code>) framing</span></li>
             </ul>
             <div class="tiers">
@@ -337,136 +541,15 @@
             </div>
           </div>
         </article>
-
-        <!-- Service 3 -->
-        <article class="card">
-          <img src="assets/gig3_ai_spokesperson_cover.png" alt="Realistic AI Spokesperson and UGC Video Ads Cover" class="card-img" />
-          <div class="card-body">
-            <div class="tag-row">
-              <span class="tag">End-to-End Lip Sync</span>
-              <span class="tag tag-gold">3D Product Shots</span>
-              <span class="tag tag-green">24h Delivery</span>
-            </div>
-            <h3>Realistic AI Spokesperson &amp; UGC Video Ads</h3>
-            <p>
-              Photorealistic, studio-lit AI presenter ads for SaaS launches, Shopify brands, and landing pages — complete with natural lip sync, exact-logo 3D product shots, dynamic captions, and studio-ducked background music.
-            </p>
-            <ul class="feat-list">
-              <li><span class="check">&#10003;</span><span>Next-gen end-to-end lip sync with zero robotic mouth lag</span></li>
-              <li><span class="check">&#10003;</span><span>Exact-logo 3D product hero shots &amp; app UI compositing (zero AI text warping)</span></li>
-              <li><span class="check">&#10003;</span><span>Ready for Meta Ads, TikTok, Reels &amp; YouTube pre-roll</span></li>
-            </ul>
-            <div class="tiers">
-              <div class="tier">
-                <div class="tier-name">HOOK AD</div>
-                <div class="tier-price">$20</div>
-                <div class="tier-meta">15-20s &middot; 1d</div>
-              </div>
-              <div class="tier">
-                <div class="tier-name">PRODUCT AD</div>
-                <div class="tier-price">$55</div>
-                <div class="tier-meta">30-35s &middot; 2d</div>
-              </div>
-              <div class="tier">
-                <div class="tier-name">3-HOOK PACK</div>
-                <div class="tier-price">$125</div>
-                <div class="tier-meta">3 Ads &middot; 3d</div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="ugc-showcase">
-      <h2 class="sec-title">Watch Live AI &amp; 3D Video Demos</h2>
-      <p class="sec-sub">Zero actors, zero studio shoots, zero AI logo warping. Explore both our <code>9:16</code> Hybrid AI UGC product ad and <code>16:9</code> 3D SaaS launch trailer below.</p>
-
-      <div class="ugc-showcase">
-        <div class="phone-frame">
-          <video controls playsinline preload="metadata" poster="assets/demo3_ugc_poster.jpg">
-            <source src="assets/demo3_ai_ugc_ad_web.mp4?v=2" type="video/mp4" />
-            Your browser does not support embedded video playback.
-          </video>
-        </div>
-
-        <div class="ugc-copy">
-          <div class="tag-row">
-            <span class="tag tag-gold">3D Studio Hero</span>
-            <span class="tag">Natural Lip Sync</span>
-            <span class="tag tag-green">24h Delivery</span>
-          </div>
-          <h3>AI Spokesperson + Exact-Logo 3D Product Shots.</h3>
-          <p>
-            Pure AI video warps brand labels — our 3-stage hybrid pipeline solves it: a photorealistic handheld AI UGC hook, cut straight into a razor-sharp <strong>Blender 3D studio hero shot</strong> with your <em>exact</em> PNG label UV-mapped onto the bottle, closed by a custom <strong>3D brand bumper</strong>.
-          </p>
-          <ul class="feat-list">
-            <li><span class="check">&#10003;</span><span><strong>0:00–0:16</strong> &middot; Lip-synced AI UGC creator + kinetic word-by-word captions</span></li>
-            <li><span class="check">&#10003;</span><span><strong>0:16–0:20</strong> &middot; Blender 3D exact-logo product shot (zero warped text)</span></li>
-            <li><span class="check">&#10003;</span><span><strong>0:20–0:23</strong> &middot; Custom 3D brand outro bumper + -14 LUFS studio mix</span></li>
-          </ul>
-          <div class="ugc-tiers">
-            <div class="tier">
-              <div class="tier-name">HOOK AD</div>
-              <div class="tier-price">$20</div>
-              <div class="tier-meta">15-20s &middot; 1d</div>
-            </div>
-            <div class="tier">
-              <div class="tier-name">PRODUCT AD</div>
-              <div class="tier-price">$55</div>
-              <div class="tier-meta">30-35s &middot; 2d</div>
-            </div>
-            <div class="tier">
-              <div class="tier-name">3-HOOK PACK</div>
-              <div class="tier-price">$125</div>
-              <div class="tier-meta">3 Ads &middot; 3d</div>
-            </div>
-          </div>
-          <div class="hero-actions" style="margin-bottom:0;">
-            <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
-            <a href="mailto:autoreellabs@gmail.com?subject=AI%20UGC%20Video%20Ad%20%E2%80%94%20Project%20Inquiry" class="btn btn-ghost">Email autoreellabs@gmail.com</a>
-          </div>
-        </div>
-      </div>
-
-      <div id="saas-trailer" class="saas-showcase">
-        <div class="cinema-frame">
-          <video controls playsinline preload="metadata" poster="assets/demo4_saas_poster.jpg">
-            <source src="assets/demo4_saas_trailer_web.mp4" type="video/mp4" />
-            Your browser does not support embedded video playback.
-          </video>
-        </div>
-
-        <div class="ugc-copy">
-          <div class="tag-row">
-            <span class="tag">Blender 3D</span>
-            <span class="tag tag-gold">16:9 &amp; 9:16</span>
-            <span class="tag tag-green">48h Delivery</span>
-          </div>
-          <h3>3D MacBook &amp; iPhone SaaS Launch Trailers.</h3>
-          <p>
-            Turn flat app screenshots or screen recordings into an Apple-keynote 3D hardware reveal — space-black MacBook Pro + titanium iPhone, studio rim lighting, and a custom 3D brand bumper ready for Product Hunt, landing pages, or ads.
-          </p>
-          <ul class="feat-list">
-            <li><span class="check">&#10003;</span><span>Drop in your exact desktop &amp; mobile UI (PNG or MP4)</span></li>
-            <li><span class="check">&#10003;</span><span>16:9 widescreen + 9:16 vertical social cut available</span></li>
-            <li><span class="check">&#10003;</span><span>Custom 3D brand logo outro + -14 LUFS sound design</span></li>
-          </ul>
-          <div class="hero-actions" style="margin-bottom:0;">
-            <a href="https://www.upwork.com/freelancers/~0172ff0c9d98bd1295" target="_blank" rel="noopener" class="btn btn-cyan">Hire on Upwork</a>
-            <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
-            <a href="mailto:autoreellabs@gmail.com?subject=3D%20SaaS%20Launch%20Trailer%20%E2%80%94%20Project%20Inquiry" class="btn btn-ghost">Email autoreellabs@gmail.com</a>
-          </div>
-        </div>
       </div>
     </section>
 
     <section id="live-output">
       <h2 class="sec-title">Real Script Output Preview (Demo Mode)</h2>
-      <p class="sec-sub">Exact output generated in 0.8 seconds by <code>tools/analytics_reporter.py --demo</code>.</p>
+      <p class="sec-sub">Exact metrics CSV powering both our reporting dashboards and the editorial chart-animation film above.</p>
 
       <div class="demo-box">
-        <div class="code-line">$ python tools/analytics_reporter.py --demo &nbsp;# writes REPORT.md + metrics.csv + metrics_history.jsonl</div>
+        <div class="code-line">$ python tools/analytics_reporter.py --demo &nbsp;# writes REPORT.md + metrics.csv + chart-animation input</div>
         <div class="kpi-grid">
           <div class="kpi">
             <div class="kpi-lbl">YOUTUBE SUBSCRIBERS</div>
@@ -535,28 +618,28 @@
     </section>
 
     <section id="how-it-works">
-      <h2 class="sec-title">Simple, Low-Friction Workflow</h2>
-      <p class="sec-sub">No hour-long discovery calls required — everything runs cleanly over async messages.</p>
+      <h2 class="sec-title">Zero-Risk Proof Before You Pay</h2>
+      <p class="sec-sub">Async, text-first workflow — see your real UI, label, or data rendered before committing.</p>
       <div class="grid-3">
         <div class="card">
           <div class="card-body">
             <div class="tag-row"><span class="tag">STEP 1</span></div>
-            <h3>Share Your Goal or Link</h3>
-            <p>Send the platforms you want tracked (YouTube / IG / Sheets) or a link to your latest podcast episode.</p>
+            <h3>Send 1–2 Screenshots or a Label PNG</h3>
+            <p>Email your dashboard screenshot (SaaS), product label PNG (DTC), or metrics CSV — no long discovery call needed.</p>
           </div>
         </div>
         <div class="card">
           <div class="card-body">
             <div class="tag-row"><span class="tag tag-gold">STEP 2</span></div>
-            <h3>Preview a Working Demo</h3>
-            <p>Review a live <code>--demo</code> report or a free 28-second captioned sample clip before committing to a monthly pack.</p>
+            <h3>Get a Free 3s UI or 5s Bottle Render</h3>
+            <p>We render a free watermark-free <strong>3-second 3D UI clip</strong> or <strong>5-second 3D studio bottle shot</strong> of your real product so you can judge quality firsthand.</p>
           </div>
         </div>
         <div class="card">
           <div class="card-body">
             <div class="tag-row"><span class="tag tag-green">STEP 3</span></div>
-            <h3>Delivered Ready to Run</h3>
-            <p>Receive tested Python code + README (with safe <code>.env</code> setup) or ready-to-post <code>1080x1920</code> MP4 clips + thumbnails.</p>
+            <h3>Scale Into Full Launch &amp; Ad Exports</h3>
+            <p>Approve the look and receive full 16:9 + 9:16 trailers, editorial data films, or CSV A/B ad hook packs within 24–48 hours.</p>
           </div>
         </div>
       </div>
@@ -564,14 +647,14 @@
 
     <section id="contact">
       <div class="cta-panel">
-        <h2>Ready to Save Hours Every Week?</h2>
+        <h2>Want a Free 3s 3D Render of Your App or Bottle?</h2>
         <p>
-          Message me your platforms or send your latest long-form video link — I'll reply with the cleanest automation plan or cut a free 28-second sample Short.
+          Send 1–2 real screenshots of your SaaS UI or a PNG of your product label — I'll send back a free watermark-free Blender 3D hero clip, zero strings attached.
         </p>
         <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
-          <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-gold">Order on Fiverr</a>
+          <a href="mailto:autoreellabs@gmail.com?subject=Free%203s%203D%20Hero%20Render%20%E2%80%94%20AutoReel%20Labs" class="btn btn-gold">Email autoreellabs@gmail.com</a>
           <a href="https://www.upwork.com/freelancers/~0172ff0c9d98bd1295" target="_blank" rel="noopener" class="btn btn-cyan">Hire on Upwork</a>
-          <a href="mailto:autoreellabs@gmail.com?subject=AutoReel%20Labs%20%E2%80%94%20Project%20Inquiry" class="btn btn-ghost">Email autoreellabs@gmail.com</a>
+          <a href="https://www.fiverr.com/yash_gupta9063" target="_blank" rel="noopener" class="btn btn-ghost">Order on Fiverr</a>
         </div>
       </div>
     </section>
@@ -579,7 +662,7 @@
 
   <footer>
     <div class="wrap">
-      AutoReel Labs &middot; <a href="mailto:autoreellabs@gmail.com">autoreellabs@gmail.com</a> &middot; Built with Python, FFmpeg &amp; Whisper &middot; Sample Short clip credited to Sonia Shenoy under Creative Commons Attribution (CC BY).
+      AutoReel Labs &middot; <a href="mailto:autoreellabs@gmail.com">autoreellabs@gmail.com</a> &middot; Native Blender 3D, Python &amp; Editorial Motion Pipelines &middot; 100% Watermark-Free Production.
     </div>
   </footer>
 </body>
